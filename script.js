@@ -63,7 +63,7 @@ function playRound(computerChoice, humanChoice, computerScore, humanScore){
                 break;
         }
     } else {
-        outcome = "ERROR";
+        outcome = "Error. Make sure you input a valid weapon.";
     }
     let result = [outcome, computerScore, humanScore];
     return result;
@@ -71,20 +71,55 @@ function playRound(computerChoice, humanChoice, computerScore, humanScore){
 
 
 
-let computerScore = 0;
-let humanScore = 0;
-let outcome = "string";
 
-let roundResult = [outcome, computerScore, humanScore];
-let latestOutcome = "string";
 
-let computerChoice = getComputerChoice();
-let humanChoice = getHumanChoice();
-console.log("computer choice: ", computerChoice);
-console.log("you chose: ", humanChoice);
-roundResult = playRound(computerChoice,humanChoice,computerScore,humanScore);
-latestOutcome = roundResult[0];
-computerScore = roundResult[1];
-humanScore = roundResult[2];
-console.log(latestOutcome);
-console.log("Computer: ", computerScore, " You: ", humanScore)
+
+function identifyRound(currentRound){
+    console.log("Round ",currentRound,", Fight!");
+}
+
+function identifyScore(computerScore, humanScore){
+    console.log("Computer: ", computerScore, " You: ", humanScore)
+}
+
+function playGame(){
+    let currentRound = 1;
+    let computerScore = 0;
+    let humanScore = 0;
+    let outcome = "string";
+
+    let roundResult = [outcome, computerScore, humanScore];
+    let latestOutcome = "string";
+
+    let computerChoice = "string";
+    let humanChoice = "string";
+
+    console.log("Welcome. Let's play a game of Rock, Paper, Scissors.");
+    console.log("You know the rules. Let's play first to 5 points wins.");
+    console.log("The computer has been practicing... so good luck!")
+
+    while (computerScore < 5 && humanScore < 5){
+        identifyScore(computerScore, humanScore);
+        identifyRound(currentRound);
+        computerChoice = getComputerChoice();
+        humanChoice = getHumanChoice();
+
+        roundResult = playRound(computerChoice, humanChoice, computerScore, humanScore);
+        latestOutcome = roundResult[0];
+        computerScore = roundResult[1];
+        humanScore = roundResult[2];
+        console.log(latestOutcome);
+        currentRound = currentRound + 1;
+    }
+    identifyScore(computerScore, humanScore);
+    console.log("Game complete.")
+    console.log("Hopefully, you had fun. Refresh the browser to go again!")
+}
+
+
+playGame();
+
+
+
+
+
