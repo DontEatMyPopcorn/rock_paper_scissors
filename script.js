@@ -82,7 +82,7 @@ function identifyScore(computerScore, humanScore){
     console.log("Computer: ", computerScore, " You: ", humanScore)
 }
 
-function playGame(){
+function initializeGame(){
     let currentRound = 1;
     let computerScore = 0;
     let humanScore = 0;
@@ -94,31 +94,85 @@ function playGame(){
     let computerChoice = "string";
     let humanChoice = "string";
 
-    console.log("Welcome. Let's play a game of Rock, Paper, Scissors.");
-    console.log("You know the rules. Let's play first to 5 points wins.");
-    console.log("The computer has been practicing... so good luck!")
+    const instructions = document.querySelector(".instructions");
+    const content = document.createElement("div");
+    content.classList.add("content");
+    content.textContent = "Welcome. Let's play a game of Rock, Paper, Scissors. You know the rules. Let's play first to 5 points wins. The computer has been practicing... so good luck!";
+    instructions.appendChild(content);
 
-    while (computerScore < 5 && humanScore < 5){
-        identifyScore(computerScore, humanScore);
-        identifyRound(currentRound);
-        computerChoice = getComputerChoice();
-        humanChoice = getHumanChoice();
-
-        roundResult = playRound(computerChoice, humanChoice, computerScore, humanScore);
-        latestOutcome = roundResult[0];
-        computerScore = roundResult[1];
-        humanScore = roundResult[2];
-        console.log(latestOutcome);
-        currentRound = currentRound + 1;
-    }
-    identifyScore(computerScore, humanScore);
-    console.log("Game complete.")
-    console.log("Hopefully, you had fun. Refresh the browser to go again!")
 }
 
+initializeGame();
 
-playGame();
+// const btn = document.querySelector(".userOptions");
+// btn.addEventListener("click", () => {
+//   alert("Hello World");
+// });
 
+const buttons = document.querySelectorAll("button");
+// we use the .forEach method to iterate through each button
+buttons.forEach((button) => {
+  // and for each one we add a 'click' listener
+  button.addEventListener("click", () => {
+    let playerSelection=button.id;
+    let computerChoice = getComputerChoice();
+    let humanChoice = playerSelection;
+
+    //temp
+    let computerScore = 0;
+    let humanScore = 0;
+
+    roundResult = playRound(computerChoice, humanChoice, computerScore, humanScore);    
+
+    latestOutcome = roundResult[0];
+    const instructions = document.querySelector(".instructions");
+    const content = document.createElement("div");
+    content.classList.add("content");
+    content.textContent = latestOutcome;
+    instructions.appendChild(content);   
+
+
+    computerScore = roundResult[1];
+    humanScore = roundResult[2];
+    
+    const compScore = document.querySelector(".computerScore");
+    const prevCS = document.querySelector(".cS");
+    prevCS.remove();
+    const cS = document.createElement("div");
+    cS.classList.add("cS");
+    cS.textContent = computerScore;
+    compScore.appendChild(cS); 
+
+    const humScore = document.querySelector(".humanScore");
+    const prevHS = document.querySelector(".hS");
+    prevHS.remove();
+    const hS = document.createElement("div");
+    hS.classList.add("hS");
+    hS.textContent = humanScore;
+    humScore.appendChild(hS); 
+
+
+  });
+});
+
+
+
+    // while (computerScore < 5 && humanScore < 5){
+    //     identifyScore(computerScore, humanScore);
+    //     identifyRound(currentRound);
+                //     computerChoice = getComputerChoice();
+                //     humanChoice = getHumanChoice();
+
+                //     roundResult = playRound(computerChoice, humanChoice, computerScore, humanScore);
+    //     latestOutcome = roundResult[0];
+    //     computerScore = roundResult[1];
+    //     humanScore = roundResult[2];
+    //     console.log(latestOutcome);
+    //     currentRound = currentRound + 1;
+    // }
+    // identifyScore(computerScore, humanScore);
+    // console.log("Game complete.")
+    // console.log("Hopefully, you had fun. Refresh the browser to go again!")
 
 
 
