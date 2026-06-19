@@ -26,33 +26,33 @@ function playRound(computerChoice, humanChoice, status){
     } else if (human === "rock"){
         switch (comp) {
             case "paper":
-                outcome = "You lose! Paper beats Rock."
+                outcome = "You lose!\nPaper beats Rock."
                 status[1] = status[1] + 1;
                 break;
             case "scissors":
-                outcome = "You win! Rock beats Scissors."
+                outcome = "You win!\nRock beats Scissors."
                 status[2] = status[2] + 1;
                 break;
         }
     } else if (human === "paper") {
         switch (comp) {
             case "rock":
-                outcome = "You win! Paper beats Rock."
+                outcome = "You win!\nPaper beats Rock."
                 status[2] = status[2] + 1;
                 break;
             case "scissors":
-                outcome = "You loose! Scissors beats Paper."
+                outcome = "You loose!\nScissors beats Paper."
                 status[1] = status[1] + 1;
                 break;
         }
     } else if (human === "scissors"){
         switch (comp) {
             case "paper":
-                outcome = "You win! Scissors beats Paper."
+                outcome = "You win!\nScissors beats Paper."
                 status[2] = status[2] + 1;
                 break;
             case "rock":
-                outcome = "You lose! Rock beats Scissors."
+                outcome = "You lose!\nRock beats Scissors."
                 status[1] = status[1] + 1;
                 break;
         }
@@ -75,7 +75,8 @@ function initializeGame(){
     const content = document.createElement("div");
     content.classList.add("content");
 //    content.textContent = "Welcome. Let's play a game of Rock, Paper, Scissors. You know the rules. Let's play first to 5 points wins. The computer has been practicing... so good luck!";
-    content.textContent = "Welcome. Let's play a game of Rock, Paper, Scissors. You know the rules. The computer has been practicing... so good luck!";
+    content.textContent = "Welcome. Let's play a game of Rock, Paper, Scissors. You know the rules. The computer has been practicing...\n...so good luck!";
+    content.style.whiteSpace = "pre-line";
     instructions.appendChild(content);
     //initialize round
     const oldRound = document.querySelector(".rNum");
@@ -124,6 +125,7 @@ function updatePlayer(status){
     const content2 = document.createElement("div");
     content2.classList.add("content");
     content2.textContent = lastOutcome;
+    content2.style.whiteSpace = "pre-line";
     instructions.appendChild(content2);
 
     //update round number
